@@ -171,7 +171,7 @@ def send_stale_deals_alert(org, stale_opps, still_waiting=()):
             "still_waiting": waiting[profile],
         }
         subject = (
-            f"[BottleCRM] {len(deals)} deal{'s' if len(deals) > 1 else ''} went stale"
+            f"[Alder CRM] {len(deals)} deal{'s' if len(deals) > 1 else ''} went stale"
         )
         html_content = render_to_string(
             "opportunity/stale_deals_alert.html", context=context
@@ -299,7 +299,7 @@ def _send_goal_milestone_email(profile, goal, milestone_label, percent, achieved
         "achieved": achieved,
         "url": frontend_url("/goals"),
     }
-    subject = f"[BottleCRM] Goal '{goal.name}' reached {milestone_label}!"
+    subject = f"[Alder CRM] Goal '{goal.name}' reached {milestone_label}!"
     html_content = render_to_string("opportunity/goal_milestone.html", context=context)
     msg = EmailMessage(
         subject,

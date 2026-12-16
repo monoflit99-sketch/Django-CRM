@@ -5,7 +5,7 @@
   import { enhance, type SubmitFunction } from '$app/forms';
 
   import imgGoogle from '#lib/assets/images/google.svg';
-  import imgLogo from '#lib/assets/images/logo.png';
+  import imgLogo from '#lib/assets/images/alder.svg';
   import { Mail, Check } from '@lucide/svelte';
 
   let { data = {} }: { data?: { google_url?: string | null } } = $props();
@@ -37,10 +37,10 @@
 </script>
 
 <svelte:head>
-  <title>Sign in · BottleCRM</title>
+  <title>Sign in · Alder CRM</title>
   <meta
     name="description"
-    content="Sign in to BottleCRM to manage your contacts, deals, and grow your business."
+    content="Sign in to Alder CRM to manage your contacts, deals, and grow your business."
   />
 </svelte:head>
 
@@ -48,7 +48,7 @@
   <div class="v2-auth-box">
     <a href={resolve('')} class="v2-auth-brand">
       <img src={imgLogo} alt="" />
-      <b>BottleCRM</b>
+      <b>Alder CRM</b>
     </a>
 
     <div class="v2-auth-card">
@@ -132,7 +132,7 @@
       <span class="v2-auth-dot"></span>
       <a href="https://bottlecrm.io/terms-of-service">Terms</a>
       <span class="v2-auth-dot"></span>
-      <a href="https://github.com/django-crm/Django-CRM" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/monoflit99-sketch/Django-CRM" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </div>

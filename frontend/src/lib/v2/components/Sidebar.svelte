@@ -53,7 +53,7 @@
    */
   let {
     counts = {},
-    org = { name: 'BottleCRM' },
+    org = { name: 'Alder CRM' },
     isAdmin = false,
     terminology = undefined,
     modules = null,

@@ -1,4 +1,6 @@
-# BottleCRM: CRM for AI and People
+# Alder CRM
+
+This web edition is a fork of [BottleCRM](https://github.com/Django-CRM/Django-CRM). Hosted services, mobile downloads and support links below refer to the upstream project.
 
 A free, open-source, self-hosted, multi-tenant CRM built with Django REST Framework, SvelteKit and Flutter.
 
@@ -10,7 +12,7 @@ A free, open-source, self-hosted, multi-tenant CRM built with Django REST Framew
 ![Flutter](https://img.shields.io/badge/flutter-3.44+-blue.svg)
 ![Coverage](./coverage-badge.svg)
 
-**BottleCRM is an open source CRM you run on your own infrastructure.** It covers the full
+**Alder CRM is an open source CRM you run on your own infrastructure.** It covers the full
 customer lifecycle: leads, accounts, contacts, opportunities, support tickets, tasks and
 invoices: through a SvelteKit web app, a native Flutter mobile app, and a documented REST API
 sharing one Django backend. PostgreSQL Row-Level Security isolates each organization's data at
