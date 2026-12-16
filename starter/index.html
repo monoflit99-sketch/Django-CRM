@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alder CRM</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Alder CRM</title>
 <link rel="icon" href="/alder.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
-<section id="auth"><aside><div class="brand"><img src="/alder.svg" alt="">Alder CRM</div>
+<section id="auth"><aside><a href="/" class="brand"><img src="/alder.svg" alt="">Alder CRM</a>
 <div class="pitch"><small>YOUR SALES WORKSPACE</small><h1>Every conversation<br>has a <em>next step.</em></h1>
 <p>Keep contacts, leads, deals and follow-ups together.</p></div>
 <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></aside>
@@ -10,7 +10,7 @@
 <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
 <button class="primary">Sign in</button><button type="button" id="switch">Create an account</button><p role="status" id="notice"></p></form></main></section>
-<section id="workspace" hidden><header><div class="brand"><img src="/alder.svg" alt="">Alder CRM</div><span id="user"></span><button id="logout">Sign out</button></header>
+<section id="workspace" hidden><header><a href="/" class="brand"><img src="/alder.svg" alt="">Alder CRM</a><a href="/help">Help</a><span id="user"></span><button id="logout">Sign out</button></header>
 <main><small>MY WORKSPACE</small><h2>Overview</h2><div id="stats"></div>
 <nav></nav><div class="tools"><input id="search" type="search" placeholder="Search records" aria-label="Search records"><select id="filter" aria-label="Filter status"></select><button id="add" class="primary"></button></div>
 <p role="status" id="message"></p><div id="rows"></div></main></section>

@@ -2,14 +2,24 @@
 from pathlib import Path
 import json
 assets = {url: [(Path(__file__).parent / name).read_text(), mime] for url, name, mime in [
-    ("/", "index.html", "text/html"), ("/style.css", "style.css", "text/css"),
+    ("/app", "index.html", "text/html"), ("/style.css", "style.css", "text/css"),
     ("/app.js", "app.js", "text/javascript"), ("/alder.svg", "alder.svg", "image/svg+xml")]}
+from pages import pages, render, host
+for route in pages:
+    assets[route] = [render(route), "text/html"]
+for route in ("/login","/signup"):
+    assets[route] = assets["/app"]
+assets["/site.js"] = [Path(__file__).with_name("site.js").read_text(),"text/javascript"]
+assets["/site.css"] = [Path(__file__).with_name("site.css").read_text(),"text/css"]
+assets["/robots.txt"] = ["User-agent: *\nAllow: /\nSitemap: "+host+"/sitemap.xml", "text/plain"]
+assets["/sitemap.xml"] = ['<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{host}{p}</loc></url>" for p in pages if p!="/404")+"</urlset>", "application/xml"]
 print("const files = " + json.dumps(assets) + ";")
 print("""export default {fetch(request){
-const path = new URL(request.url).pathname;
-if(!Object.hasOwn(files,path)) return new Response('Not found',{status:404});
+let path = new URL(request.url).pathname;
+if(path.length>1 && path.endsWith('/')) path=path.slice(0,-1);
+if(!Object.hasOwn(files,path)) path='/404';
 const [body,type]=files[path];
-return new Response(request.method==='HEAD'?null:body,{headers:{
+return new Response(request.method==='HEAD'?null:body,{status:path==='/404'?404:200,headers:{
 'Content-Type':type+'; charset=utf-8',
 'Cache-Control':'no-store',
 'Referrer-Policy':'no-referrer',

@@ -4,7 +4,7 @@ const statuses={Contacts:['Active','Inactive'],Leads:['New','Contacted','Qualifi
 const money=n=>'৳'+Number(n).toLocaleString('en-BD',{maximumFractionDigits:2});
 let session=JSON.parse(sessionStorage.getItem('alder')||'null'),kind='Contacts',records=[],selected,signup=false;
 function save(s){session=s;sessionStorage.setItem('alder',JSON.stringify(s))}
-function reset(){save(null);records=[];location.reload()}
+function reset(){save(null);records=[];location.replace('/login')}
 async function api(path,method='GET',data,token){
  const headers={apikey:key,'Content-Type':'application/json'};
  if(token)headers.Authorization='Bearer '+token;
@@ -32,7 +32,7 @@ login.onsubmit=async e=>{
  try{
   const s=await api('/auth/v1/'+(signup?'signup?redirect_to='+encodeURIComponent(location.origin):'token?grant_type=password'),'POST',Object.fromEntries(new FormData(login)));
   if(!s.access_token){$('#switch').onclick();$('#notice').textContent='Check your email for a confirmation link. After confirming, return here to sign in.';return}
-  save(s);login.reset();await start()
+  save(s);login.reset();if(new URLSearchParams(location.search).get('next')==='contact'){location.replace('/contact');return}await start()
  }catch(err){$('#notice').textContent=err.message}finally{btn.disabled=false;$('#switch').disabled=false}
 };
 $('#logout').onclick=async()=>{try{await api('/auth/v1/logout?scope=local','POST',undefined,session.access_token)}finally{reset()}};
@@ -71,6 +71,7 @@ async function load(){
  }catch(e){$('#message').textContent='Could not load records. '+e.message;node('button','Retry',$('#message')).onclick=load}
 }
 async function start(){
+ history.replaceState(null,'','/app');
  $('#auth').hidden=true;$('#workspace').hidden=false;$('#user').textContent=session.user.email;
  choose(kind);await load()
 }
@@ -97,4 +98,6 @@ $('#search').oninput=render;$('#filter').onchange=render;$('#add').onclick=()=>o
 $('#close').onclick=()=>$('dialog').close();edit.onsubmit=e=>{e.preventDefault();change(false)};
 $('#remove').onclick=()=>{if(confirm('Delete this record permanently?'))change(true)};
 if(location.hash.includes('access_token='))history.replaceState(null,'',location.pathname);
-if(session)start();
+if(session)start();else if(location.pathname==='/signup')$('#switch').click();
+if(!session && location.pathname==='/app')history.replaceState(null,'','/login');
+if(new URLSearchParams(location.search).has('error_description'))$('#notice').textContent='That link is invalid or expired. Please try signing in again.';
