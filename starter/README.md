@@ -1,0 +1,7 @@
+# Alder CRM starter
+
+The free Cloudflare Worker serves the files in this directory. The full Django stack remains separate. This starter uses Supabase email/password authentication and a private workspace per user. Deal values use BDT. The only key in the browser is a Supabase publishable key.
+
+Run `python3 build.py > /tmp/alder.mjs` and deploy the resulting ES module as the alder-crm Worker. No runtime secrets or paid bindings are required. The deployed project already has schema.sql applied. Use that migration only on a fresh project. Changing projects also requires changing the API URL, publishable key, and Content Security Policy in build.py.
+
+The production URL is https://alder-crm.sharjeel-apps-79.workers.dev. Use this origin as the Supabase authentication Site URL and allowed signup redirect. Email confirmation is enabled. The browser stores the session in sessionStorage. Use Sign out to revoke the current session.
