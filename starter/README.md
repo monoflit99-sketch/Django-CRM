@@ -9,3 +9,7 @@ The production URL is https://ascendrixsolutions.com. Use this origin as the Sup
 Public pages are generated from pages.py. The account entry points are /login, /signup and /app. The demo is in memory only. New installations also need support.sql. Review signed-in contact requests in Supabase Table Editor under alder_support. Match submitted_by to Authentication users for replies. No email notifications are sent.
 
 Plan previews use USD in marketing.py. Annual previews multiply monthly amounts by ten. CRM deal values remain BDT. No billing integration is enabled. Cloudflare routes ascendrixsolutions.com/* to alder-crm and the www Worker domain redirects to the root.
+
+## Expanded workspace
+
+Apply modules.sql after schema.sql for new installs. It changes only the permitted record types and statuses. Existing row ownership policies continue to apply. Each article's Published status is internal. Invoices are manually tracked, with no payment collection or automatic delivery. Company details are defined in company.py. Do not upload incorporation documents or personal information into this repository.

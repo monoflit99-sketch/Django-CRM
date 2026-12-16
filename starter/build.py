@@ -5,6 +5,8 @@ assets = {url: [(Path(__file__).parent / name).read_text(), mime] for url, name,
     ("/app", "index.html", "text/html"), ("/style.css", "style.css", "text/css"),
     ("/app.js", "app.js", "text/javascript"), ("/alder.svg", "alder.svg", "image/svg+xml")]}
 from pages import pages, render, host
+from company import compact
+assets["/app"][0] = assets["/app"][0].replace("</body>",compact+"</body>")
 for route in pages:
     assets[route] = [render(route), "text/html"]
 for route in ("/login","/signup"):

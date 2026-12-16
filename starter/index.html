@@ -9,16 +9,16 @@
 <main><form id="login"><h2>Welcome back</h2><p id="hint">Sign in to your private workspace.</p>
 <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
-<button class="primary">Sign in</button><button type="button" id="switch">Create an account</button><p role="status" id="notice"></p></form></main></section>
+<p class="policies"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/help">Help</a></p><button class="primary">Sign in</button><button type="button" id="switch">Create an account</button><p role="status" id="notice"></p></form></main></section>
 <section id="workspace" hidden><header><a href="/" class="brand"><img src="/alder.svg" alt="">Alder CRM</a><a href="/help">Help</a><span id="user"></span><button id="logout">Sign out</button></header>
 <main><small>MY WORKSPACE</small><h2>Overview</h2><div id="stats"></div>
-<nav></nav><div class="tools"><input id="search" type="search" placeholder="Search records" aria-label="Search records"><select id="filter" aria-label="Filter status"></select><button id="add" class="primary"></button></div>
+<nav aria-label="Workspace"></nav><div class="tools"><input id="search" type="search" placeholder="Search records" aria-label="Search records"><select id="filter" aria-label="Filter status"></select><button id="mode" aria-pressed="false">Board</button><button id="add" class="primary"></button></div>
 <p role="status" id="message"></p><div id="rows"></div></main></section>
-<dialog><form id="edit"><div class="title"><h2></h2><button type="button" id="close" aria-label="Close">×</button></div>
+<datalist id="companies"></datalist><dialog><form id="edit"><div class="title"><h2></h2><button type="button" id="close" aria-label="Close">×</button></div>
 <label><span id="label"></span><input name="name" required maxlength="160" pattern=".*\S.*"></label>
-<label>Company or contact<input name="company" maxlength="160"></label>
+<label>Company or contact<input list="companies" name="company" maxlength="160"></label>
 <div class="pair"><label>Email<input name="email" type="email" maxlength="254"></label><label>Phone<input name="phone" type="tel" maxlength="50"></label></div>
-<div class="pair"><label>Status<select name="status"></select></label><label>Value (BDT)<input name="amount" type="number" min="0" max="999999999999.99" step="0.01"></label><label>Due date<input name="due" type="date"></label></div>
+<div class="pair"><label>Status<select name="status"></select></label><label>Amount (BDT)<input name="amount" type="number" min="0" max="999999999999.99" step="0.01"></label><label>Due date<input name="due" type="date"></label></div>
 <label>Notes<textarea name="notes" maxlength="4000" rows="3"></textarea></label>
 <p id="error" role="alert"></p><div class="title"><button type="button" id="remove">Delete</button><button class="primary">Save changes</button></div></form></dialog>
 </body></html>
