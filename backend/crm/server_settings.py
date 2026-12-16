@@ -67,6 +67,13 @@ AWS_S3_REGION_NAME = os.environ.get("AWS_S3_REGION_NAME", AWS_SES_REGION_NAME)
 # setting returns 200. It is not a workaround for a wrong region, and the error
 # does not name the region, which is what makes it slow to diagnose.
 AWS_S3_ADDRESSING_STYLE = "virtual"
+if os.environ.get("ALDER_SUPABASE") == "1":
+    AWS_S3_ENDPOINT_URL = "https://dpsqrooujfgolpmqnetb.storage.supabase.co/storage/v1/s3"
+    AWS_S3_ADDRESSING_STYLE = "path"
+    AWS_S3_SIGNATURE_VERSION = "s3v4"
+    AWS_S3_REGION_NAME = "ap-south-1"
+    AWS_QUERYSTRING_AUTH = True
+    S3_DOMAIN = AWS_S3_ENDPOINT_URL.removeprefix("https://") + "/" + AWS_BUCKET_NAME
 
 AWS_S3_OBJECT_PARAMETERS = {
     "CacheControl": "max-age=86400",

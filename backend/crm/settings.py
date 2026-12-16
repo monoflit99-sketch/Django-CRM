@@ -194,6 +194,16 @@ if DB_POOL_ENABLED:
     }
 
 
+# Supabase direct connections or the session pooler retain tenant session state.
+if os.environ.get("ALDER_SUPABASE") == "1":
+    _db = DATABASES["default"]
+    if str(_db["PORT"]) != "5432" or _db["USER"].split(".")[0] != "alder_app":
+        raise ValueError("Use the alder_app role and a session connection on port 5432")
+    if not os.environ.get("DBPASSWORD"):
+        raise ValueError("DBPASSWORD must be supplied by the hosting secret store")
+    _db.setdefault("OPTIONS", {})["sslmode"] = "require"
+
+
 # Password validation
 # https://docs.djangoproject.com/en/1.10/ref/settings/#auth-password-validators
 
