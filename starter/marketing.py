@@ -45,7 +45,7 @@ def landing(cta,demo,cards,block,questions,faq):
     <div class="scene" aria-label="Illustrated example of a wholesale deal">
     <div class="sun"></div><div class="hill back"></div><div class="hill front"></div>
     <div class="ticket"><div class="line"><span class="avatar">NH</span><div><b>Nadia Hasan</b><p>Linen House</p></div><span class="pill">Proposal</span></div>
-    <hr><p>Summer collection</p><strong>৳1,20,000</strong>
+    <hr><p>Summer collection</p><strong>$12,000</strong>
     <div class="steps"><i></i><i></i><i></i></div><div class="line stages"><span>Open</span><b>Proposal</b><span>Won</span></div></div>
     <div class="note"><b>Next task</b><p>Confirm sizes with Nadia</p><span>Due Friday</span></div>
     <span class="example">Sample deal</span></div></section>"""
@@ -56,11 +56,11 @@ def landing(cta,demo,cards,block,questions,faq):
     tabs = ''.join(f'<button data-story="{i}" aria-pressed="{str(i==0).lower()}">{s[0]}</button>' for i,s in enumerate(stories))
     panels = ''.join(f'<article {"hidden" if i else ""}><div><small>Example 0{i+1}</small><h3>{s[1]}</h3><p>{s[2]}</p></div><ol>'+''.join(f'<li>{escape(t)}</li>' for t in s[3:])+'</ol></article>' for i,s in enumerate(stories))
     use = '<section class="stories"><small>Sales in practice</small><h2>What are you selling?</h2><div class="switches">'+tabs+'</div><div class="panels" aria-live="polite">'+panels+'</div><a class="browse" href="/industries">Explore all workflows →</a></section>'
-    tour = """<section class="tour"><small>Interactive tour</small><h2>See a deal change the total.</h2><p>Mark Summer collection as Won. Watch ৳1,20,000 leave the open pipeline.</p></section>"""
+    tour = """<section class="tour"><small>Interactive tour</small><h2>See a deal change the total.</h2><p>Mark Summer collection as Won. Watch $12,000 leave the open pipeline.</p></section>"""
     calc = """<section class="estimate"><div><small>Pipeline calculator</small><h2>How much is still on the table?</h2><p>Enter the combined value of deals in each stage. Alder counts open deals and proposals, leaving completed sales out of the total.</p><p class="quiet">Try your numbers here. They stay in this tab.</p></div>
-    <div class="numbers"><label>Open deals (৳)<input id="openValue" type="number" inputmode="decimal" min="0" max="999999999999" step="0.01" value="60000"></label><label>Proposals (৳)<input id="proposalValue" type="number" inputmode="decimal" min="0" max="999999999999" step="0.01" value="120000"></label>
+    <div class="numbers"><label>Open deals (USD)<input id="openValue" type="number" inputmode="decimal" min="0" max="999999999999" step="0.01" value="6000"></label><label>Proposals (USD)<input id="proposalValue" type="number" inputmode="decimal" min="0" max="999999999999" step="0.01" value="12000"></label>
     <div class="meter"><progress value="1" max="3" aria-label="Open deals as a share of the pipeline"></progress></div>
-    <p>Open pipeline</p><output for="openValue proposalValue">৳1,80,000</output></div></section>"""
+    <p>Open pipeline</p><output for="openValue proposalValue">$18,000</output></div></section>"""
     privacy = """<section class="safety"><div><small>Private by design</small><h2>Your customer list is yours.</h2></div>
     <div><h3>Separate workspaces</h3><p>Each account sees its own CRM records. Your sample demo never touches customer data.</p>
     <h3>Control over your records</h3><p>Edit or delete your entries directly. For account requests, send a private message from the contact page.</p>

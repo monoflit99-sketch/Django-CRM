@@ -12,16 +12,16 @@ if(el('#demo')){
  const samples={
   Accounts:[['Linen House','Retail',1],['North Studio','Design',0],['Paper Bird','Print',2]],
   Tickets:[['Size exchange','Nadia',0],['Delivery window','Arif',2],['Sample request','Mira',3]],
-  Invoices:[['INV-104',120000,1],['INV-105',60000,0],['INV-106',45000,2]],
+  Invoices:[['INV-104',12000,1],['INV-105',6000,0],['INV-106',4500,2]],
   Articles:[['Return process','Service',1],['Sample pricing','Sales',0],['Order guide','Sales',1]],
   Contacts:[['Nadia Khan','Dhaka',0],['Arif Ali','Sylhet',0],['Mira Roy','Khulna',1]],
   Leads:[['North Studio','Nadia',0],['Linen House','Arif',1],['Paper Bird','Mira',3]],
-  Deals:[['Summer collection',120000,1],['Studio samples',60000,0],['Event prints',45000,2]],
+  Deals:[['Summer collection',12000,1],['Studio samples',6000,0],['Event prints',4500,2]],
   Tasks:[['Send a quote','Today',1],['Call Arif','Tomorrow',0],['Confirm sizes','Monday',2]]
  };
  const choices={"Contacts":["Active","Inactive"],"Leads":["New","Contacted","Qualified","Lost"],"Accounts":["Prospect","Customer","Partner","Inactive"],"Deals":["Open","Proposal","Won","Lost"],"Tasks":["To do","In progress","Done"],"Tickets":["Open","In progress","Waiting","Resolved"],"Invoices":["Draft","Sent","Paid","Void"],"Articles":["Draft","Published","Archived"]};
  let data=structuredClone(samples),kind='Deals';
- const money=n=>'৳'+n.toLocaleString('en-IN');
+ const money=n=>'$'+n.toLocaleString('en-US');
  function update(){
   el('#total').textContent=money(data.Deals.reduce((v,r)=>v+(r[2]<2?r[1]:0),0));
   el('#left').textContent=data.Tasks.filter(r=>r[2]!==2).length;
@@ -81,7 +81,7 @@ if (el('.numbers')) {
     const total = open + proposals;
     const valid = inputs.every(i => i.validity.valid && i.value !== '');
     el('.numbers output').textContent = valid
-      ? '৳' + (total / 100).toLocaleString('en-IN',{maximumFractionDigits:2})
+      ? '$' + (total / 100).toLocaleString('en-US',{maximumFractionDigits:2})
       : 'Enter two valid amounts';
     el('.meter progress').value = valid && total ? 3 * open / total : 0;
   };

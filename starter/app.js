@@ -1,7 +1,7 @@
 const base='https://dpsqrooujfgolpmqnetb.supabase.co',key='sb_publishable_0i6pV-ZTr9F9FRCgRrk79Q_N7UcpU-9';
 const $=s=>document.querySelector(s), edit=$('#edit'), login=$('#login'), fields=edit.elements;
 const statuses={"Contacts":["Active","Inactive"],"Leads":["New","Contacted","Qualified","Lost"],"Accounts":["Prospect","Customer","Partner","Inactive"],"Deals":["Open","Proposal","Won","Lost"],"Tasks":["To do","In progress","Done"],"Tickets":["Open","In progress","Waiting","Resolved"],"Invoices":["Draft","Sent","Paid","Void"],"Articles":["Draft","Published","Archived"]};
-const money=n=>'৳'+Number(n).toLocaleString('en-BD',{maximumFractionDigits:2});
+const money=n=>'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 let session=JSON.parse(sessionStorage.getItem('alder')||'null'),kind='Contacts',records=[],selected,signup=false;
 function save(s){session=s;sessionStorage.setItem('alder',JSON.stringify(s))}
 function reset(){save(null);records=[];location.replace('/login')}

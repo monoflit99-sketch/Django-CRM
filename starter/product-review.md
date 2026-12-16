@@ -4,7 +4,7 @@ Public reference reviewed on 17 December 2026. This comparison covers the Bottle
 
 | Reference | What visitors learn | Alder implementation | Remaining difference |
 | --- | --- | --- | --- |
-| [Homepage](https://bottlecrm.io/) | A sample pipeline shows stages, values and owners before signup. | Interactive sample records, editable statuses, live totals and a BDT calculator. | Personal workspaces have no team owners or weighted forecasts. |
+| [Homepage](https://bottlecrm.io/) | A sample pipeline shows stages, values and owners before signup. | Interactive sample records, editable statuses, live totals and a USD calculator. | Personal workspaces have no team owners or weighted forecasts. |
 | [Features](https://bottlecrm.io/features) | Module pages explain a real task and its limitations. | Eight guides lead into workspace tools, including account and invoice tracking. | No hosted AI agents, native mobile deployment or bulk import. |
 | [Industries](https://bottlecrm.io/industries) | Buyers can see a workflow suited to their industry. | Four practical guides for wholesale, consulting, creative work and software. | Guides do not automatically reconfigure a workspace. |
 | [Pricing](https://bottlecrm.io/pricing) | Costs and hosting options are explained before conversion. | Monthly and annual workspace estimates, a feature comparison and billing details. | Only Starter is available. There is no paid checkout or claim of unlimited use. |
@@ -17,7 +17,7 @@ Public reference reviewed on 17 December 2026. This comparison covers the Bottle
 - Today orders outstanding dated records by due date. It does not schedule notifications.
 - Tickets are internal records. A seller can record updates in notes and use private articles for reusable answers. There is no customer-facing ticket portal.
 - Receivables represent the sum of Sent invoice amounts. Partial payments, tax calculations, PDF generation and bank reconciliation are outside this version.
-- Customer records use BDT. Product subscriptions are presented in USD. Changing invoice status does not trigger a charge.
+- Customer records use USD. Product subscriptions are presented in USD. Changing invoice status does not trigger a charge.
 
 ## Next decisions
 
