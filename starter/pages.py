@@ -1,3 +1,4 @@
+from icons import icon
 from html import escape
 from company import footer
 from guides import extend, modules, grid
@@ -26,7 +27,7 @@ def block(title,body):
 cards = '<div class="cards">'+''.join(f'<article id="{k.lower()}"><small>0{i} &nbsp; / &nbsp; {k}</small><h3>{t}</h3><p>{d}</p></article>' for i,(k,t,d) in enumerate(products,1))+'</div>'
 demo = """<section id="demo" aria-label="Interactive demo">
 <div class="window"><div class="bar"><b><img src="/alder.svg" width="24" height="24" alt=""> Alder CRM</b><span>Interactive preview</span><i>AK</i></div>
-<div class="inside"><nav aria-label="Sample records">""" + ''.join(f'<button data-kind="{k}" aria-pressed="{str(k=="Deals").lower()}">{k}</button>' for k,*_ in modules)+"""</nav>
+<div class="inside"><nav aria-label="Sample records">""" + ''.join(f'<button data-kind="{k}" aria-pressed="{str(k=="Deals").lower()}">{icon(k)}{k}</button>' for k,*_ in modules)+"""</nav>
 <div class="desk"><div class="line"><h3 id="kind">Deals</h3><button id="reset">Reset demo</button></div>
 <div class="metrics"><div>Open pipeline<strong id="total">$18,000</strong></div><div>Active leads<strong id="active">2</strong></div><div>Tasks left<strong id="left">2</strong></div></div>
 <div id="sample" aria-live="polite"></div><p class="tip">Change a deal to Won to see the open total update. Sample changes stay on this page.</p></div></div></div></section>"""
@@ -43,6 +44,14 @@ pages = {
  '/terms':('Terms','Terms of use for Alder CRM Starter.',intro('Terms','Using Alder CRM','These terms cover the free personal workspace.')+"""<div class="copy"><h3>Your account</h3><p>Use an email address you control. Keep your credentials private and use Alder only for lawful business activities. Do not interfere with the service or attempt to access another account.</p><h3>Your records</h3><p>You retain your rights to your content. Only enter information you have permission to process. Keep independent copies of essential records. Avoid storing passwords, payment credentials or sensitive personal documents.</p><h3>Service availability</h3><p>The current edition is free and has no guaranteed uptime. Features and availability may change. You can stop using Alder at any time. Send questions or account requests through <a href="/contact">Contact</a>.</p></div>"""),
  '/404':('Page not found','This address is unavailable.',intro('404','Page not found','<a href="/">Return to Alder CRM →</a>'))}
 extend(pages,intro,cta,demo)
+
+pages['/brand']=('Brand assets','Download the Alder CRM logo, wordmarks and app icons.',intro('Brand assets','Alder CRM artwork','Choose a scalable vector for print or a high-resolution PNG for screens.')+
+    '<div class="brandkit">'+''.join(f'<a href="{url}" download><img src="{preview}" alt="Alder CRM {label}"><b>{label} ↓</b></a>' for url,preview,label in [
+    ('/logo.svg','/logo.svg','Wordmark on light · SVG'),('/brand/logo-dark.svg','/brand/logo-dark.svg','Wordmark on dark · SVG'),
+    ('/alder.svg','/alder.svg','Vector mark · SVG'),('/brand/icon-4096.png','/logo.png','4K mark · 4096 × 4096 PNG'),
+    ('/brand/social.png','/brand/social.png','Social preview · 1200 × 630 PNG'),('/favicon.ico','/favicon.svg','Browser icons · ICO')])+'</div>')
+pages['/sitemap']=('Site map','Explore every public Alder CRM page.',intro('Site map','Find your way around Alder.','<a href="/sitemap.xml">XML sitemap</a>')+
+    '<div class="directory">'+''.join(f'<a href="{url}"><b>{escape(title)} →</b></a>' for url,(title,*_) in pages.items() if url!='/404')+'</div>')
 
 def render(path):
     title,desc,body=pages[path]

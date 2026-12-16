@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<rect width="1200" height="630" fill="#0c3e34"/>
+<circle cx="1120" cy="230" r="230" fill="#ffbb80"/>
+<path d="M510 630Q830 94 1200 230V630Z" fill="#739b80"/>
+<path d="M620 630Q850 220 1200 270V630Z" fill="#226957"/>
+<path d="M700 630Q870 310 1200 314V630Z" fill="#ff682a"/>
+<path d="M800 630Q945 400 1200 350V630Z" fill="#fff2d8"/>
+<g transform="translate(50 42) scale(.09)">
+<rect width="1254" height="1254" rx="270" fill="#0c3e34"/>
+<path fill="#fff2d8" d="M223 1001 555 252H699L1031 1001H883L627 404 369 1001Z"/>
+<path fill="#ff510a" d="M438 840Q510 637 695 602C754 593 785 587 823 573 794 754 698 834 560 840Q503 842 463 850C568 721 675 709 739 664 679 700 538 708 438 840Z"/>
+</g>
+<g fill="#fff2d8"><text x="168" y="117" font-family="Inter" font-weight="700" font-size="52" letter-spacing="-2">Alder CRM</text>
+<text x="70" y="302" font-family="Georgia, serif" font-size="100" letter-spacing="-4">Every deal has</text>
+<text x="70" y="410" font-family="Georgia, serif" font-size="100" letter-spacing="-4">a <tspan font-style="italic" fill="#ffb782">next step.</tspan></text>
+<text x="76" y="551" font-family="Inter" font-size="27">ascendrixsolutions.com</text></g></svg>

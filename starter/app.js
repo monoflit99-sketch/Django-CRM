@@ -133,7 +133,7 @@ async function change(remove){
  catch(e){$('#error').textContent=e.message}
  finally{for(const b of edit.querySelectorAll('button'))b.disabled=false}
 }
-for(const k of ['Today',...Object.keys(statuses)])node('button',k,$('nav')).onclick=()=>choose(k);
+for(const k of ['Today',...Object.keys(statuses)]){const b=node('button',k,$('nav'));const glyph=document.getElementById('glyph-'+k);if(glyph)b.prepend(glyph.content.cloneNode(true));b.onclick=()=>choose(k)}
 $('#search').oninput=render;$('#filter').onchange=render;$('#add').onclick=()=>openEdit();
 $('#close').onclick=()=>$('dialog').close();edit.onsubmit=e=>{e.preventDefault();change(false)};
 $('#remove').onclick=()=>{if(confirm('Delete this record permanently?'))change(true)};

@@ -1,3 +1,4 @@
+from icons import icon
 from company import name, office, identity
 
 modules = [
@@ -15,7 +16,7 @@ industries = [
 ('consulting','Consulting','From discovery to renewal','Create an account for the client and save the decision maker as a contact.','Add a proposal with a closing date and a task to review scope.','Track payment separately and keep your handover checklist in Articles.'),
 ('software','Software services','From pilot to support','Record a pilot opportunity with an agreed review date.','Save implementation steps in a private article.','Use the ticket board to track outstanding issues and next replies.')]
 def grid(items):
-    return '<section class="directory">'+''.join(f'<a href="{url}"><small>{label} <span>→</span></small><h3>{title}</h3><p>{summary}</p></a>' for url,label,title,summary in items)+'</section>'
+    return '<section class="directory">'+''.join(f'<a href="{url}">{icon(label)}<small>{label} <span>→</span></small><h3>{title}</h3><p>{summary}</p></a>' for url,label,title,summary in items)+'</section>'
 def steps(lines):
     return '<ol class="guide">'+''.join(f'<li>{t}</li>' for t in lines)+'</ol>'
 def extend(pages,intro,cta,demo):

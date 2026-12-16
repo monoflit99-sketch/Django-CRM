@@ -13,3 +13,5 @@ Plan previews use USD in marketing.py. Annual previews multiply monthly amounts 
 ## Expanded workspace
 
 Apply modules.sql after schema.sql for new installs. It changes only the permitted record types and statuses. Existing row ownership policies continue to apply. Each article's Published status is internal. Invoices are manually tracked, with no payment collection or automatic delivery. Company details are defined in company.py. Do not upload incorporation documents or personal information into this repository.
+
+Brand vectors and raster exports are served by assets.py. Run bash export-brand.sh with Inkscape and ImageMagick to regenerate the PNG and ICO sizes. The 4096 px asset is a download only. Use /brand for downloads, /sitemap for navigation and /sitemap.xml for crawlers. Motion preferences apply to both the workspace and marketing pages.
