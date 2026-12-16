@@ -15,7 +15,11 @@ assets["/robots.txt"] = ["User-agent: *\nAllow: /\nSitemap: "+host+"/sitemap.xml
 assets["/sitemap.xml"] = ['<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{host}{p}</loc></url>" for p in pages if p!="/404")+"</urlset>", "application/xml"]
 print("const files = " + json.dumps(assets) + ";")
 print("""export default {fetch(request){
-let path = new URL(request.url).pathname;
+const url=new URL(request.url);
+if(url.hostname==='www.ascendrixsolutions.com' || url.protocol==='http:'){
+  return Response.redirect('https://ascendrixsolutions.com'+url.pathname+url.search,308);
+}
+let path=url.pathname;
 if(path.length>1 && path.endsWith('/')) path=path.slice(0,-1);
 if(!Object.hasOwn(files,path)) path='/404';
 const [body,type]=files[path];

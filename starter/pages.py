@@ -1,7 +1,7 @@
 from html import escape
 from pathlib import Path
 
-host = 'https://alder-crm.sharjeel-apps-79.workers.dev'
+host = 'https://ascendrixsolutions.com'
 brand = '<a class="brand" href="/"><img src="/alder.svg" width="35" height="35" alt="">Alder CRM</a>'
 cta = '<a class="btn start" href="/signup">Get started free <span>→</span></a>'
 links = {'/features':'Features','/pricing':'Pricing','/about':'About','/help':'Help center','/contact':'Contact','/privacy':'Privacy','/terms':'Terms'}
@@ -14,7 +14,7 @@ faq = [
  ('What does Alder CRM cost?', 'The current Starter plan is free. There is no trial countdown, payment form or credit card requirement.'),
  ('Can I share a workspace?', 'Each login has its own private workspace. Team access, shared pipelines and role management are not available in this edition.'),
  ('How do I start?', 'Create an account, confirm your email, then sign in. Choose Contacts and select Add contact to save your first customer.'),
- ('What currency can I use?', 'Deal amounts and the open pipeline total use Bangladeshi taka (BDT).'),
+ ('Which currencies does Alder use?', 'Plans are priced in US dollars. Deal amounts and the open pipeline total use Bangladeshi taka (BDT).'),
  ('Does Alder send reminders?', 'Due dates appear on records. Check Tasks for upcoming work. Automatic reminders and email campaigns are not included.')]
 def questions(items):
     return '<div class="questions">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
@@ -29,15 +29,11 @@ demo = """<section id="demo" aria-label="Interactive demo">
 <div class="desk"><div class="line"><h3 id="kind">Deals</h3><button id="reset">Reset demo</button></div>
 <div class="metrics"><div>Open pipeline<strong id="total">৳1,80,000</strong></div><div>Active leads<strong id="active">2</strong></div><div>Tasks left<strong id="left">2</strong></div></div>
 <div id="sample" aria-live="polite"></div><p class="tip">Try changing a status. Sample changes stay on this page.</p></div></div></div></section>"""
-home = """<section class="hero"><small><i></i> Personal CRM for independent sellers</small>
-<h1>Every conversation<br>has a <em>next step.</em></h1>
-<p>Track leads, manage deals and remember who to call next.<br>One private workspace, free to start.</p>
-<div class="actions">"""+cta+"""<a href="#demo" class="btn light">Try the demo ↓</a></div></section>"""
-plan = """<div class="plan"><div><small>Starter</small><h2>৳0 <span>/ month</span></h2><p>One private workspace per account.</p>"""+cta+"""</div><ul><li>Contacts and customer notes</li><li>Lead tracking and status filters</li><li>Deal values and pipeline totals in BDT</li><li>Tasks and due dates</li><li>Search across each record type</li></ul></div>"""
+from marketing import landing, pricing, compare, billing, closing
 pages = {
- '/':('Personal sales workspace','Manage contacts, leads, deals and tasks in a free personal CRM with a sales pipeline in Bangladeshi taka.',home+demo+block('From first call to closed deal',cards)+block('Questions, answered',questions(faq[:3]))),
+ '/':('Personal sales workspace','Manage contacts, leads, deals and tasks in a free personal CRM with a sales pipeline in Bangladeshi taka.',landing(cta,demo,cards,block,questions,faq)),
  '/features':('Features','Explore the four tools in your Alder CRM workspace.',intro('Features','The work behind <em>every sale.</em>','Switch tabs and change statuses in the sample workspace below. No account needed.')+demo+block('Inside your workspace',cards)),
- '/pricing':('Pricing','A free personal CRM with no card required.',intro('Pricing','Start at <em>৳0.</em>','One free plan. No card required. No trial deadline.')+plan+block('Pricing questions',questions(faq))),
+ '/pricing':('Pricing','Compare Starter with proposed Pro, Team and Business plans in USD.',intro('Pricing','Start at <em>$0.</em>','Use Starter today and explore what’s planned for growing teams.')+pricing(cta)+block('<span id="compare">Compare plans</span>',compare())+block('Pricing questions',questions(billing+faq[:2]))+closing(cta)),
  '/about':('About','Why we built Alder CRM for independent sellers.',intro('About Alder','A clearer way to <em>follow up.</em>','Alder is for people who handle the entire sale, from the first message to the final handover.')+block('Built for a working day',"""<div class="copy"><p>A buyer calls about a wholesale order. You save their number, note the quantity and set a date to send a quote. A week later, you can find the conversation by searching the company name.</p><p>That’s the routine Alder is designed around. The current web edition focuses on individual sellers, with deal values in Bangladeshi taka and a private workspace for each account.</p><a href="/features">Explore the features →</a></div>""")),
  '/help':('Help center','Get help with sign-in, records and sales totals.',intro('Help center','How can we <em>help?</em>','Find answers about your account and daily sales work.')+questions(faq[2:3]+[('Where is my confirmation email?','Check your spam folder and make sure you entered the right address. If you already confirmed, return to Sign in. Email delivery depends on the authentication provider.'),('Why did I get signed out?', 'Your session is stored in this browser tab. After closing it, open Sign in and use your email and password again.'),('How do I edit or remove a record?', 'Choose its tab, search for the record and open it. Save your edits or select Delete and confirm. Deletion is permanent.'),('How is my open pipeline calculated?', 'Alder adds amounts for Open and Proposal deals. Won and Lost deals remain in your records but leave the open total.')]+faq[1:2]+faq[4:])+ '<p class="center"><a href="/contact">Contact support →</a></p>'),
  '/contact':('Contact','Send a private question, feedback or privacy request.',intro('Contact','Get in <em>touch.</em>','Send a private message from your account. For sign-in guidance, visit the <a href="/help">help center</a>.')+"""<section class="copy" id="contact"><div id="gate"><p>Sign in to submit a request linked to your account.</p><a class="btn" href="/login?next=contact">Sign in to contact us →</a></div>

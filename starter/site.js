@@ -53,3 +53,42 @@ if(el('#contact')&&session){
   }catch(err){msg.textContent=err.message}finally{form.querySelector('button').disabled=false}
  }
 }
+
+const all = selector => [...document.querySelectorAll(selector)];
+function selectButton(selector, onSelect) {
+  const buttons = all(selector);
+  for (const button of buttons) button.onclick = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+    onSelect(button);
+  };
+}
+selectButton('[data-period]', button => {
+  const period = button.dataset.period;
+  for (const price of all('.cost')) price.textContent = price.dataset[period];
+  for (const label of all('.period')) label.textContent = 'USD / ' + period;
+});
+selectButton('[data-story]', button => {
+  all('.panels article').forEach((panel,i) => panel.hidden = i !== Number(button.dataset.story));
+});
+if (el('.numbers')) {
+  const inputs = all('.numbers input');
+  const recalculate = () => {
+    const [open, proposals] = inputs.map(i => Math.round(i.valueAsNumber * 100));
+    const total = open + proposals;
+    const valid = inputs.every(i => i.validity.valid && i.value !== '');
+    el('.numbers output').textContent = valid
+      ? '৳' + (total / 100).toLocaleString('en-IN',{maximumFractionDigits:2})
+      : 'Enter two valid amounts';
+    el('.meter progress').value = valid && total ? 3 * open / total : 0;
+  };
+  inputs.forEach(input => input.oninput = recalculate);
+  recalculate();
+}
+if (el('#contact')) {
+  const plan = new URLSearchParams(location.search).get('plan');
+  if (['Pro','Team','Business'].includes(plan)) {
+    el('#gate a').href += '&plan=' + plan;
+    el('#contact textarea').value = 'I’m interested in the planned ' + plan + ' plan. ';
+    el('#contact select').value = 'Feedback';
+  }
+}

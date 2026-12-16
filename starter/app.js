@@ -32,7 +32,7 @@ login.onsubmit=async e=>{
  try{
   const s=await api('/auth/v1/'+(signup?'signup?redirect_to='+encodeURIComponent(location.origin):'token?grant_type=password'),'POST',Object.fromEntries(new FormData(login)));
   if(!s.access_token){$('#switch').onclick();$('#notice').textContent='Check your email for a confirmation link. After confirming, return here to sign in.';return}
-  save(s);login.reset();if(new URLSearchParams(location.search).get('next')==='contact'){location.replace('/contact');return}await start()
+  save(s);login.reset();if(new URLSearchParams(location.search).get('next')==='contact'){location.replace('/contact?plan='+encodeURIComponent(new URLSearchParams(location.search).get('plan')??''));return}await start()
  }catch(err){$('#notice').textContent=err.message}finally{btn.disabled=false;$('#switch').disabled=false}
 };
 $('#logout').onclick=async()=>{try{await api('/auth/v1/logout?scope=local','POST',undefined,session.access_token)}finally{reset()}};
